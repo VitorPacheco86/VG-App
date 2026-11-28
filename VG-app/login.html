@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090513">
+  <meta name="description" content="Entre no VG App e continue organizando sua vida financeira com mais clareza.">
+  <title>Entrar — VG App</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/signup.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/transitions.css">
+  <script>
+    // A cortina já fica pronta antes da primeira pintura, evitando um flash da tela final.
+    try {
+      if (sessionStorage.getItem('vg-page-transition') === 'login') {
+        document.documentElement.classList.add('vg-transition-in');
+      }
+    } catch (error) { /* A página funciona normalmente mesmo sem sessionStorage. */ }
+  </script>
+</head>
+<body class="signup-body login-body">
+  <div class="signup-space" aria-hidden="true">
+    <div class="signup-space__glow"></div>
+    <canvas class="signup-space__stars" id="loginStarfield"></canvas>
+    <div class="signup-space__haze signup-space__haze--one"></div>
+    <div class="signup-space__haze signup-space__haze--two"></div>
+    <div class="signup-space__beam"></div>
+  </div>
+
+  <div class="signup-shell">
+    <header class="signup-header">
+      <a class="vg-brand" href="index.html" aria-label="VG App — página inicial">
+        <span class="vg-brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none">
+            <path d="M7 11.5 17.1 33h4.5L31.8 11.5h-5.2l-7.2 15.8-7.2-15.8H7Z" fill="currentColor"/>
+            <path d="M28.5 28.5 35 35" stroke="#DCC8FF" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="vg-brand__word">VG<span>APP</span></span>
+      </a>
+
+      <div class="vg-portfolio-label">
+        <span class="vg-portfolio-label__dot"></span>
+        <span>PROJETO DE PORTFÓLIO</span>
+        <span class="vg-portfolio-label__separator">/</span>
+        <span>DESENVOLVIDO POR <strong>VITOR</strong></span>
+      </div>
+
+      <a class="signup-back" href="index.html">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.8 4.5 7.2 10l5.6 5.5M7.5 10h9"/></svg>
+        <span>Voltar ao início</span>
+      </a>
+    </header>
+
+    <main class="signup-main login-main">
+      <section class="signup-intro" aria-labelledby="login-title">
+        <div class="signup-intro__copy">
+          <div class="signup-eyebrow">
+            <span class="signup-eyebrow__spark">✦</span>
+            <span>SUA JORNADA FINANCEIRA CONTINUA</span>
+          </div>
+          <h1 id="login-title">Bom ter você<br><span>de volta.</span></h1>
+          <p class="signup-intro__description">
+            Acesse seu espaço e retome o acompanhamento das suas finanças. Mais clareza para suas escolhas, um passo de cada vez.
+          </p>
+        </div>
+
+        <div class="signup-visual login-visual" aria-hidden="true">
+          <svg class="signup-cityscape" viewBox="0 0 600 310" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="signupFarFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38245b"/><stop offset="1" stop-color="#191027"/></linearGradient>
+              <linearGradient id="signupFarSide" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#201333"/><stop offset="1" stop-color="#100a1c"/></linearGradient>
+              <linearGradient id="signupMidFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8558bd"/><stop offset="1" stop-color="#422765"/></linearGradient>
+              <linearGradient id="signupMidSide" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#41265f"/><stop offset="1" stop-color="#211333"/></linearGradient>
+              <linearGradient id="signupNearFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bd91f4"/><stop offset=".55" stop-color="#8050ba"/><stop offset="1" stop-color="#4b2b70"/></linearGradient>
+              <linearGradient id="signupNearSide" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#68418e"/><stop offset="1" stop-color="#2a193f"/></linearGradient>
+              <linearGradient id="signupCityFloor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9b65db" stop-opacity=".23"/><stop offset="1" stop-color="#130b20" stop-opacity="0"/></linearGradient>
+              <pattern id="signupWindows" width="17" height="20" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="4" height="8" rx="1" fill="#e4caff" opacity=".7"/><rect x="11" y="4" width="3" height="8" rx="1" fill="#ad7ce9" opacity=".48"/></pattern>
+              <filter id="signupCityBlur"><feGaussianBlur stdDeviation="12"/></filter>
+            </defs>
+
+            <ellipse cx="300" cy="270" rx="275" ry="37" fill="#9b63e8" opacity=".17" filter="url(#signupCityBlur)"/>
+            <path d="M20 267 Q145 246 300 263 T580 258 L580 310H20Z" fill="url(#signupCityFloor)"/>
+
+            <!-- Prédios distantes: menores, mais escuros e com menos contraste. -->
+            <g class="signup-cityscape__far" opacity=".78">
+              <g transform="translate(35 0)">
+                <polygon points="0,151 48,130 48,257 0,268" fill="url(#signupFarFront)"/><polygon points="48,130 69,142 69,261 48,257" fill="url(#signupFarSide)"/><polygon points="0,151 48,130 69,142 21,164" fill="#49316b"/>
+                <rect x="8" y="173" width="33" height="79" fill="url(#signupWindows)" opacity=".44"/>
+              </g>
+              <g transform="translate(480 0)">
+                <polygon points="0,136 54,111 54,257 0,268" fill="url(#signupFarFront)"/><polygon points="54,111 77,124 77,263 54,257" fill="url(#signupFarSide)"/><polygon points="0,136 54,111 77,124 23,149" fill="#463064"/>
+                <rect x="9" y="160" width="37" height="90" fill="url(#signupWindows)" opacity=".4"/>
+              </g>
+              <g transform="translate(150 0)">
+                <polygon points="0,184 36,167 36,263 0,271" fill="#241637"/><polygon points="36,167 53,176 53,267 36,263" fill="#140d20"/><polygon points="0,184 36,167 53,176 17,194" fill="#3f2a5e"/>
+              </g>
+              <g transform="translate(405 0)">
+                <polygon points="0,178 37,160 37,261 0,270" fill="#261739"/><polygon points="37,160 55,170 55,265 37,261" fill="#150d21"/><polygon points="0,178 37,160 55,170 18,189" fill="#493069"/>
+              </g>
+            </g>
+
+            <!-- Torres intermediárias em perspectiva isométrica. -->
+            <g class="signup-cityscape__middle">
+              <g transform="translate(95 0)">
+                <polygon points="0,116 69,84 69,257 0,273" fill="url(#signupMidFront)"/><polygon points="69,84 99,101 99,267 69,257" fill="url(#signupMidSide)"/><polygon points="0,116 69,84 99,101 29,134" fill="#9a6bc5"/>
+                <rect x="12" y="143" width="45" height="112" fill="url(#signupWindows)" opacity=".68"/>
+                <path d="M9 120 63 95M9 129 63 104" stroke="#dcbaff" stroke-opacity=".28"/>
+              </g>
+              <g transform="translate(390 0)">
+                <polygon points="0,103 67,73 67,253 0,269" fill="url(#signupMidFront)"/><polygon points="67,73 96,90 96,263 67,253" fill="url(#signupMidSide)"/><polygon points="0,103 67,73 96,90 29,121" fill="#8b5eb9"/>
+                <rect x="11" y="130" width="45" height="120" fill="url(#signupWindows)" opacity=".62"/>
+                <path d="M8 109 61 85M8 118 61 94" stroke="#dcbaff" stroke-opacity=".25"/>
+              </g>
+            </g>
+
+            <!-- Edifícios da frente: mais claros e com faces laterais bem definidas. -->
+            <g class="signup-cityscape__near">
+              <g transform="translate(205 0)">
+                <polygon points="0,165 42,145 42,276 0,285" fill="url(#signupNearFront)"/><polygon points="42,145 66,158 66,280 42,276" fill="url(#signupNearSide)"/><polygon points="0,165 42,145 66,158 24,179" fill="#d0a8fa"/>
+                <rect x="9" y="188" width="25" height="83" fill="url(#signupWindows)" opacity=".75"/>
+              </g>
+              <g transform="translate(330 0)">
+                <polygon points="0,154 47,132 47,278 0,288" fill="url(#signupNearFront)"/><polygon points="47,132 71,146 71,282 47,278" fill="url(#signupNearSide)"/><polygon points="0,154 47,132 71,146 24,169" fill="#d4b0ff"/>
+                <rect x="10" y="178" width="29" height="92" fill="url(#signupWindows)" opacity=".72"/>
+              </g>
+            </g>
+
+            <!-- Plataforma de proteção que conecta a cidade ao escudo. -->
+            <path d="M170 275 300 235 430 275 300 304Z" fill="#27153c" fill-opacity=".68" stroke="#bd91f1" stroke-opacity=".36"/>
+            <path d="M202 276 300 247 398 276 300 298Z" fill="none" stroke="#d4b5ff" stroke-opacity=".32"/>
+            <path d="M300 243V285M252 261 300 275 348 261" stroke="#cda5fb" stroke-opacity=".28"/>
+            <path d="M25 270H575" stroke="#b58ae8" stroke-opacity=".22"/>
+            <g fill="#e5caff">
+              <circle cx="118" cy="252" r="2"/><circle cx="477" cy="247" r="2"/><circle cx="181" cy="273" r="1.5"/><circle cx="420" cy="270" r="1.5"/>
+            </g>
+          </svg>
+          <div class="signup-visual__halo"></div>
+          <div class="signup-visual__orbit signup-visual__orbit--outer"></div>
+          <div class="signup-visual__orbit signup-visual__orbit--inner"></div>
+          <div class="signup-visual__core">
+            <svg viewBox="0 0 72 72" fill="none">
+              <path d="M36 7.5 58 16v16.8c0 13.4-8.8 24-22 31.1C22.8 56.8 14 46.2 14 32.8V16L36 7.5Z" stroke="currentColor" stroke-width="2.4"/>
+              <path d="m25.5 35.2 7.1 7.1 14-15.1" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="signup-float signup-float--top">
+            <span class="signup-float__icon">↗</span>
+            <span><b>Seu controle</b><small>continua de onde parou</small></span>
+          </div>
+          <div class="signup-float signup-float--bottom">
+            <span class="signup-float__pulse"></span>
+            <span><b>Acesso à sua jornada</b><small>organização em um só lugar</small></span>
+          </div>
+          <div class="signup-visual__caption">CLAREZA <i></i> CONTROLE <i></i> EVOLUÇÃO</div>
+        </div>
+
+        <div class="signup-assurance">
+          <span class="signup-assurance__icon">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2 16 4.5v4.6c0 3.8-2.5 6.8-6 8.7-3.5-1.9-6-4.9-6-8.7V4.5l6-2.3Z"/><path d="m7.2 9.7 1.8 1.8 3.8-4"/></svg>
+          </span>
+          <span>Entre para acompanhar sua organização financeira com <strong>mais clareza e praticidade</strong>.</span>
+        </div>
+      </section>
+
+      <section class="signup-card login-card" aria-label="Acesso à conta VG App">
+        <div class="signup-card__topline">
+          <span class="signup-step"><i></i> ACESSO <b>SEGURO</b></span>
+          <span class="signup-card__project">VG <b>APP</b></span>
+        </div>
+        <div class="login-card__rule" aria-hidden="true"><span></span></div>
+
+        <div class="signup-card__heading">
+          <span class="signup-card__kicker">CONTINUE SUA JORNADA</span>
+          <h2>Entre na sua conta</h2>
+          <p>Informe seus dados para acessar seu espaço financeiro.</p>
+        </div>
+
+        <form id="formLogin" novalidate>
+          <div class="signup-field">
+            <label for="nome">Nome de usuário</label>
+            <div class="signup-field__control">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.4" r="3.1"/><path d="M3.8 17c.5-3.1 2.6-4.8 6.2-4.8s5.7 1.7 6.2 4.8"/></svg>
+              <input type="text" id="nome" name="nome" placeholder="Digite seu nome" autocomplete="username" required>
+            </div>
+          </div>
+
+          <div class="signup-field">
+            <label for="senha">Senha</label>
+            <div class="signup-field__control">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.2" y="8.4" width="11.6" height="8.8" rx="2"/><path d="M6.8 8.4V6a3.2 3.2 0 0 1 6.4 0v2.4M10 11.5v2.5"/></svg>
+              <input type="password" id="senha" name="senha" placeholder="Digite sua senha" autocomplete="current-password" required>
+              <button class="signup-field__toggle" type="button" data-toggle-password="senha" aria-label="Mostrar senha" aria-pressed="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 10s2.7-4.5 7.5-4.5 7.5 4.5 7.5 4.5-2.7 4.5-7.5 4.5S2.5 10 2.5 10Z"/><circle cx="10" cy="10" r="2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <p class="signup-form-message login-message" id="mensagem" role="status" aria-live="polite"></p>
+
+          <button type="submit" class="signup-submit" id="botaoLogin">
+            <span>Entrar na minha conta</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12M10.5 4.5 16 10l-5.5 5.5"/></svg>
+            <span class="signup-submit__shine"></span>
+          </button>
+        </form>
+
+        <div class="signup-card__footer">
+          <span>Ainda não tem uma conta?</span>
+          <a href="cadastro.html">Criar conta <b>↗</b></a>
+        </div>
+        <div class="login-card__security">
+          <span aria-hidden="true">✧</span>
+          Seu acesso é validado pelo VG App.
+        </div>
+      </section>
+    </main>
+
+    <footer class="signup-footer">
+      <span>VG <b>APP</b> · PROJETO DE PORTFÓLIO</span>
+      <span class="signup-footer__status"><i></i> EM DESENVOLVIMENTO</span>
+    </footer>
+  </div>
+
+  <div class="vg-transition-curtain" id="vgPageTransition" aria-hidden="true"><canvas class="vg-transition-embers" id="vgBurnCanvas"></canvas></div>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/login.js" defer></script>
+</body>
+</html>

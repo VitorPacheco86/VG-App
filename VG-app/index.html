@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090513">
+  <meta name="description" content="VG App — mais clareza para organizar sua vida financeira e segurança para construir seu futuro.">
+  <title>VG App — Sua vida financeira em uma nova dimensão</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/transitions.css">
+</head>
+<body class="vg-body">
+  <div class="vg-space" aria-hidden="true">
+    <div class="vg-space__glow"></div>
+    <canvas class="vg-space__stars" id="starfield"></canvas>
+    <div class="vg-space__haze vg-space__haze--one"></div>
+    <div class="vg-space__haze vg-space__haze--two"></div>
+  </div>
+
+  <div class="vg-page-shell">
+    <header class="vg-header">
+      <a class="vg-brand" href="index.html" aria-label="VG App — página inicial">
+        <span class="vg-brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none">
+            <path d="M7 11.5 17.1 33h4.5L31.8 11.5h-5.2l-7.2 15.8-7.2-15.8H7Z" fill="currentColor"/>
+            <path d="M28.5 28.5 35 35" stroke="#DCC8FF" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="vg-brand__word">VG<span>APP</span></span>
+      </a>
+
+      <div class="vg-portfolio-label">
+        <span class="vg-portfolio-label__dot"></span>
+        <span>PROJETO DE PORTFÓLIO</span>
+        <span class="vg-portfolio-label__separator">/</span>
+        <span>DESENVOLVIDO POR <strong>VITOR</strong></span>
+      </div>
+
+      <a class="vg-header-link" href="#sobre">
+        <span>Conheça o projeto</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.3 8h9.4M8.6 3.9 12.7 8l-4.1 4.1"/></svg>
+      </a>
+    </header>
+
+    <main>
+      <section class="vg-hero" aria-labelledby="hero-title">
+        <div class="vg-hero__content">
+          <div class="vg-eyebrow" data-reveal>
+            <span class="vg-eyebrow__icon" aria-hidden="true">
+              <svg viewBox="0 0 18 18"><path d="M9 1.7 10.8 6l4.5 1.8-4.5 1.8L9 14l-1.8-4.4L2.7 7.8 7.2 6 9 1.7Z"/><path d="m14.5 12.2.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8.8-1.8Z"/></svg>
+            </span>
+            <span>INTELIGÊNCIA PARA SUA ROTINA FINANCEIRA</span>
+          </div>
+
+          <h1 id="hero-title" data-reveal>
+            Mais clareza hoje.<br>
+            <span>Mais segurança</span> para o amanhã.
+          </h1>
+
+          <p class="vg-hero__description" data-reveal>
+            Seu dinheiro em perspectiva. Organize, acompanhe e construa suas próximas conquistas com mais confiança.
+          </p>
+
+          <div class="vg-actions" data-reveal>
+            <a class="vg-action vg-action--primary" href="login.html" aria-label="Entrar no VG App">
+              <span class="vg-action__spark vg-action__spark--one"></span>
+              <span class="vg-action__spark vg-action__spark--two"></span>
+              <span class="vg-action__icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><path d="M11.7 3.3h3.1c1 0 1.8.8 1.8 1.8v9.8c0 1-.8 1.8-1.8 1.8h-3.1M8.5 6.1 12.4 10l-3.9 3.9M12.2 10H3.4"/></svg>
+              </span>
+              <span>Entrar</span>
+              <span class="vg-action__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="vg-action vg-action--secondary" href="cadastro.html" aria-label="Criar uma conta no VG App">
+              <span class="vg-action__coin" aria-hidden="true">✦</span>
+              <span>Criar minha conta</span>
+              <span class="vg-action__arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="vg-trust-note" data-reveal>
+            <span class="vg-trust-note__shield" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><path d="M10 2.2 16 4.5v4.6c0 3.8-2.5 6.8-6 8.7-3.5-1.9-6-4.9-6-8.7V4.5l6-2.3Z"/><path d="m7.2 9.7 1.8 1.8 3.8-4"/></svg>
+            </span>
+            <span>Organização financeira com <strong>segurança em primeiro lugar</strong></span>
+          </div>
+        </div>
+
+        <div class="vg-city-wrap" aria-hidden="true">
+          <div class="vg-city-wrap__ambient"></div>
+          <div class="vg-city-wrap__horizon"></div>
+
+          <div class="vg-float-card vg-float-card--left">
+            <span class="vg-float-card__label">VISÃO FINANCEIRA</span>
+            <span class="vg-float-card__value">Tudo em <b>equilíbrio</b></span>
+            <span class="vg-float-card__line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="vg-float-card__caption">planejamento • controle • evolução</span>
+          </div>
+
+          <div class="vg-security-orb">
+            <div class="vg-security-orb__ring vg-security-orb__ring--outer"></div>
+            <div class="vg-security-orb__ring vg-security-orb__ring--inner"></div>
+            <div class="vg-security-orb__core">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M32 6.5 52 14v15.3c0 12.2-8 21.8-20 28.2C20 51.1 12 41.5 12 29.3V14L32 6.5Z" stroke="currentColor" stroke-width="2.6"/>
+                <path d="m22.5 31.5 6.5 6.5 13-14" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="vg-security-orb__caption">SEGURANÇA</span>
+          </div>
+
+          <div class="vg-float-card vg-float-card--right">
+            <span class="vg-float-card__label">SEU FUTURO</span>
+            <span class="vg-float-card__value">Em <b>construção</b></span>
+            <span class="vg-mini-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="vg-float-card__caption">cada escolha conta</span>
+          </div>
+
+          <svg class="vg-city" viewBox="0 0 1600 590" preserveAspectRatio="xMidYMax slice">
+            <defs>
+              <linearGradient id="cityFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0618" stop-opacity="0"/><stop offset=".3" stop-color="#0b0618" stop-opacity=".12"/><stop offset="1" stop-color="#0b0618" stop-opacity=".9"/></linearGradient>
+              <linearGradient id="backFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#37215f"/><stop offset="1" stop-color="#1c1037"/></linearGradient>
+              <linearGradient id="backSide" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#1a1030"/><stop offset="1" stop-color="#100a21"/></linearGradient>
+              <linearGradient id="midFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7545bd"/><stop offset="1" stop-color="#392064"/></linearGradient>
+              <linearGradient id="midSide" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#38205f"/><stop offset="1" stop-color="#201238"/></linearGradient>
+              <linearGradient id="frontFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a878f0"/><stop offset=".48" stop-color="#7546bd"/><stop offset="1" stop-color="#4b2b7d"/></linearGradient>
+              <linearGradient id="frontSide" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#553184"/><stop offset="1" stop-color="#28183f"/></linearGradient>
+              <linearGradient id="windowGlow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e6c9ff"/><stop offset="1" stop-color="#9d68ef" stop-opacity=".3"/></linearGradient>
+              <pattern id="tinyWindows" width="19" height="25" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="5" height="9" rx="1" fill="#d8baff" opacity=".52"/><rect x="12" y="5" width="3" height="9" rx="1" fill="#a879ed" opacity=".38"/></pattern>
+              <filter id="cityBlur"><feGaussianBlur stdDeviation="12"/></filter>
+            </defs>
+
+            <ellipse cx="800" cy="480" rx="740" ry="150" fill="#8e4cf0" opacity=".16" filter="url(#cityBlur)"/>
+
+            <!-- Skyline distante: formas menores e tons mais escuros -->
+            <g class="vg-city__layer vg-city__layer--back">
+              <g transform="translate(35 0)">
+                <polygon points="35,310 115,276 115,520 35,550" fill="#100a21"/><polygon points="115,276 145,292 145,532 115,520" fill="#0c0819"/><polygon points="35,310 115,276 145,292 65,326" fill="#2b1a49"/>
+                <rect x="48" y="333" width="58" height="170" fill="url(#tinyWindows)" opacity=".7"/>
+              </g>
+              <g transform="translate(195 0)">
+                <polygon points="0,250 73,218 73,535 0,550" fill="#201238"/><polygon points="73,218 103,234 103,537 73,535" fill="#120b22"/><polygon points="0,250 73,218 103,234 30,267" fill="#39235b"/>
+                <rect x="12" y="276" width="51" height="226" fill="url(#tinyWindows)" opacity=".5"/>
+              </g>
+              <g transform="translate(365 0)">
+                <polygon points="0,330 61,302 61,538 0,548" fill="#1d1234"/><polygon points="61,302 86,316 86,540 61,538" fill="#100a1e"/><polygon points="0,330 61,302 86,316 25,344" fill="#342052"/>
+                <rect x="10" y="352" width="43" height="168" fill="url(#tinyWindows)" opacity=".6"/>
+              </g>
+              <g transform="translate(1070 0)">
+                <polygon points="0,265 88,226 88,535 0,550" fill="#1b1131"/><polygon points="88,226 122,244 122,538 88,535" fill="#10091e"/><polygon points="0,265 88,226 122,244 34,283" fill="#382254"/>
+                <rect x="13" y="295" width="61" height="222" fill="url(#tinyWindows)" opacity=".55"/>
+              </g>
+              <g transform="translate(1260 0)">
+                <polygon points="0,315 65,286 65,540 0,550" fill="#1b1030"/><polygon points="65,286 95,302 95,543 65,540" fill="#0e091c"/><polygon points="0,315 65,286 95,302 30,331" fill="#342052"/>
+                <rect x="10" y="342" width="45" height="177" fill="url(#tinyWindows)" opacity=".55"/>
+              </g>
+              <g transform="translate(1455 0)">
+                <polygon points="0,245 70,215 70,535 0,550" fill="#1a1030"/><polygon points="70,215 98,230 98,540 70,535" fill="#0d081a"/><polygon points="0,245 70,215 98,230 28,260" fill="#342051"/>
+                <rect x="11" y="275" width="48" height="245" fill="url(#tinyWindows)" opacity=".45"/>
+              </g>
+            </g>
+
+            <!-- Skyline intermediária -->
+            <g class="vg-city__layer vg-city__layer--mid">
+              <g transform="translate(110 0)">
+                <polygon points="0,390 112,340 112,545 0,565" fill="url(#midFront)"/><polygon points="112,340 149,360 149,555 112,545" fill="url(#midSide)"/><polygon points="0,390 112,340 149,360 37,411" fill="#9865d7"/>
+                <path d="M16 423 98 386v145l-82 16Z" fill="url(#tinyWindows)" opacity=".8"/>
+                <path d="M16 414 98 377" stroke="#d5adff" opacity=".45"/>
+              </g>
+              <g transform="translate(430 0)">
+                <polygon points="0,270 100,226 100,550 0,568" fill="url(#midFront)"/><polygon points="100,226 140,247 140,560 100,550" fill="url(#midSide)"/><polygon points="0,270 100,226 140,247 40,292" fill="#9c6bd8"/>
+                <rect x="16" y="300" width="69" height="232" fill="url(#tinyWindows)" opacity=".75"/>
+                <path d="M50 226v-42h14v36" fill="#69419b"/><path d="M50 185h14" stroke="#c9a1ff" stroke-width="2"/>
+              </g>
+              <g transform="translate(690 0)">
+                <polygon points="0,345 92,304 92,555 0,575" fill="url(#midFront)"/><polygon points="92,304 126,322 126,560 92,555" fill="url(#midSide)"/><polygon points="0,345 92,304 126,322 34,365" fill="#9963d3"/>
+                <rect x="14" y="374" width="63" height="164" fill="url(#tinyWindows)" opacity=".8"/>
+              </g>
+              <g transform="translate(990 0)">
+                <polygon points="0,370 116,318 116,560 0,580" fill="url(#midFront)"/><polygon points="116,318 154,338 154,566 116,560" fill="url(#midSide)"/><polygon points="0,370 116,318 154,338 38,391" fill="#9d68d8"/>
+                <path d="M18 405 99 369v169l-81 15Z" fill="url(#tinyWindows)" opacity=".8"/>
+              </g>
+              <g transform="translate(1310 0)">
+                <polygon points="0,390 91,350 91,562 0,580" fill="url(#midFront)"/><polygon points="91,350 128,369 128,568 91,562" fill="url(#midSide)"/><polygon points="0,390 91,350 128,369 37,412" fill="#9360d0"/>
+                <rect x="13" y="418" width="62" height="122" fill="url(#tinyWindows)" opacity=".75"/>
+              </g>
+            </g>
+
+            <!-- Torres em primeiro plano: mais claras, com profundidade e detalhes financeiros -->
+            <g class="vg-city__layer vg-city__layer--front">
+              <g transform="translate(285 0)">
+                <polygon points="0,350 108,300 108,565 0,586" fill="url(#frontFront)"/><polygon points="108,300 150,322 150,574 108,565" fill="url(#frontSide)"/><polygon points="0,350 108,300 150,322 42,373" fill="#c092ff"/>
+                <path d="M17 391 91 357v186l-74 15Z" fill="url(#tinyWindows)"/>
+                <path d="M17 382 91 348" stroke="#efdfff" stroke-width="2" opacity=".65"/>
+                <path d="M35 427v-18m22 8v-25m22 15v-35" stroke="#f0d9ff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+              </g>
+              <g transform="translate(550 0)">
+                <polygon points="0,235 115,183 115,570 0,592" fill="url(#frontFront)"/><polygon points="115,183 160,207 160,578 115,570" fill="url(#frontSide)"/><polygon points="0,235 115,183 160,207 45,260" fill="#c9a1ff"/>
+                <rect x="16" y="276" width="81" height="278" fill="url(#tinyWindows)"/>
+                <path d="M42 183v-45h30v31" stroke="#9d70d9" stroke-width="5" fill="none"/><path d="M41 139h32" stroke="#e4caff" stroke-width="2"/>
+                <path d="M31 314h53M31 337h53" stroke="#f0dbff" opacity=".48"/>
+              </g>
+              <g transform="translate(825 0)">
+                <polygon points="0,305 124,249 124,578 0,600" fill="url(#frontFront)"/><polygon points="124,249 171,274 171,587 124,578" fill="url(#frontSide)"/><polygon points="0,305 124,249 171,274 47,331" fill="#c49aff"/>
+                <rect x="18" y="347" width="88" height="214" fill="url(#tinyWindows)"/>
+                <path d="M23 336 102 301" stroke="#f0dfff" stroke-width="2" opacity=".7"/>
+                <path d="M34 405v-24m24 14v-34m24 24v-42" stroke="#f0dbff" stroke-width="5" stroke-linecap="round" opacity=".88"/>
+              </g>
+              <g transform="translate(1160 0)">
+                <polygon points="0,330 112,280 112,578 0,598" fill="url(#frontFront)"/><polygon points="112,280 154,302 154,586 112,578" fill="url(#frontSide)"/><polygon points="0,330 112,280 154,302 42,352" fill="#b98bf6"/>
+                <rect x="16" y="371" width="81" height="188" fill="url(#tinyWindows)"/>
+                <path d="M35 415h54M35 440h54" stroke="#f2ddff" opacity=".35"/>
+              </g>
+            </g>
+
+            <!-- Linhas luminosas de dados entre as torres -->
+            <g class="vg-city__data-lines" fill="none" stroke="#d9baff" stroke-linecap="round">
+              <path d="M0 468 C180 414 260 455 390 415 S625 430 750 390 S1010 428 1165 390 S1430 421 1600 365" stroke-width="1.5" opacity=".42" stroke-dasharray="7 14"/>
+              <path d="M40 500 210 455 330 474 470 420 610 441 770 380" stroke-width="2" opacity=".3"/>
+              <circle cx="470" cy="420" r="4" fill="#e8d1ff" stroke="none"/><circle cx="770" cy="380" r="4" fill="#e8d1ff" stroke="none"/><circle cx="1165" cy="390" r="4" fill="#e8d1ff" stroke="none"/>
+            </g>
+            <rect width="1600" height="590" fill="url(#cityFade)"/>
+            <path d="M0 548 Q400 520 800 550 T1600 540V590H0Z" fill="#090513" opacity=".74"/>
+          </svg>
+          <div class="vg-city-wrap__floor"></div>
+        </div>
+
+        <div class="vg-scroll-cue" aria-hidden="true">
+          <span></span>
+          <small>EXPLORE</small>
+        </div>
+      </section>
+
+      <section class="vg-about" id="sobre" aria-labelledby="about-title">
+        <div class="vg-about__copy" data-reveal>
+          <span class="vg-section-kicker">POR TRÁS DO VG APP</span>
+          <h2 id="about-title">Tecnologia para transformar <span>organização em tranquilidade.</span></h2>
+          <p>O VG App é um projeto de portfólio criado por Vitor para explorar desenvolvimento web, integração de dados financeiros e uma experiência simples para acompanhar a própria vida financeira.</p>
+        </div>
+        <div class="vg-about__principles">
+          <article class="vg-principle" data-reveal>
+            <span class="vg-principle__icon"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.2 8-8 10-4.8-2-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>
+            <div><h3>Segurança</h3><p>Dados tratados com responsabilidade desde a arquitetura.</p></div>
+          </article>
+          <article class="vg-principle" data-reveal>
+            <span class="vg-principle__icon"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/><path d="M16 6h3v3"/></svg></span>
+            <div><h3>Clareza</h3><p>Informações organizadas para apoiar decisões melhores.</p></div>
+          </article>
+          <article class="vg-principle" data-reveal>
+            <span class="vg-principle__icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.5 8.5 12 3l7.5 5.5M6 21h12"/><path d="M7 13h10"/></svg></span>
+            <div><h3>Evolução</h3><p>Um projeto em construção, pensado para crescer por etapas.</p></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="vg-footer">
+      <a class="vg-footer__brand" href="index.html">VG<span>APP</span></a>
+      <p>Projeto de portfólio • Desenvolvido por Vitor</p>
+      <span class="vg-footer__status"><i></i> EM DESENVOLVIMENTO</span>
+    </footer>
+  </div>
+
+  <div class="vg-transition-curtain" id="vgPageTransition" aria-hidden="true"><canvas class="vg-transition-embers" id="vgBurnCanvas"></canvas></div>
+  <script src="js/home.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+</body>
+</html>

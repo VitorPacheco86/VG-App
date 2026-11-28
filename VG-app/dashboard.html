@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090513">
+  <meta name="description" content="VG App — seu painel de organização financeira.">
+  <title>VG App — Meu painel financeiro</title>
+  <script src="https://cdn.pluggy.ai/pluggy-connect/v2.8.2/pluggy-connect.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/transitions.css">
+</head>
+<body class="vg-body dashboard-body">
+  <div class="dashboard-atmosphere" aria-hidden="true">
+    <div class="dashboard-atmosphere__glow dashboard-atmosphere__glow--top"></div>
+    <div class="dashboard-atmosphere__glow dashboard-atmosphere__glow--side"></div>
+    <canvas id="dashboardStarfield" class="dashboard-starfield"></canvas>
+    <div class="dashboard-city" aria-hidden="true">
+      <svg viewBox="0 0 1600 440" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="dashFar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3b245a"/><stop offset="1" stop-color="#130b20"/></linearGradient>
+          <linearGradient id="dashNear" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9a68d3"/><stop offset="1" stop-color="#28153e"/></linearGradient>
+          <linearGradient id="dashSide" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4a2d69"/><stop offset="1" stop-color="#160d25"/></linearGradient>
+          <pattern id="dashWindows" width="22" height="25" patternUnits="userSpaceOnUse"><rect x="5" y="5" width="6" height="11" rx="1" fill="#dfc2ff" opacity=".52"/><rect x="14" y="5" width="4" height="11" rx="1" fill="#a875e8" opacity=".42"/></pattern>
+          <filter id="dashBlur"><feGaussianBlur stdDeviation="18"/></filter>
+        </defs>
+        <ellipse cx="810" cy="390" rx="770" ry="80" fill="#9b63df" opacity=".15" filter="url(#dashBlur)"/>
+        <g opacity=".72">
+          <g transform="translate(40 0)"><polygon points="0 205 94 165 94 420 0 430" fill="url(#dashFar)"/><polygon points="94 165 128 184 128 424 94 420" fill="#10091d"/><polygon points="0 205 94 165 128 184 34 227" fill="#493064"/><rect x="13" y="238" width="67" height="174" fill="url(#dashWindows)" opacity=".52"/></g>
+          <g transform="translate(255 0)"><polygon points="0 258 71 225 71 426 0 432" fill="url(#dashFar)"/><polygon points="71 225 100 241 100 428 71 426" fill="#110a1f"/><polygon points="0 258 71 225 100 241 29 274" fill="#38234f"/><rect x="10" y="287" width="49" height="125" fill="url(#dashWindows)" opacity=".4"/></g>
+          <g transform="translate(1190 0)"><polygon points="0 220 86 182 86 425 0 432" fill="url(#dashFar)"/><polygon points="86 182 117 199 117 427 86 425" fill="#10091d"/><polygon points="0 220 86 182 117 199 31 239" fill="#422a5e"/><rect x="12" y="252" width="60" height="160" fill="url(#dashWindows)" opacity=".44"/></g>
+          <g transform="translate(1420 0)"><polygon points="0 275 68 244 68 427 0 432" fill="url(#dashFar)"/><polygon points="68 244 94 258 94 429 68 427" fill="#10091d"/><polygon points="0 275 68 244 94 258 26 289" fill="#38234f"/><rect x="9" y="303" width="47" height="109" fill="url(#dashWindows)" opacity=".36"/></g>
+        </g>
+        <g opacity=".88">
+          <g transform="translate(510 0)"><polygon points="0 175 98 130 98 430 0 435" fill="url(#dashNear)"/><polygon points="98 130 136 151 136 432 98 430" fill="url(#dashSide)"/><polygon points="0 175 98 130 136 151 38 198" fill="#a477d4"/><rect x="15" y="210" width="68" height="201" fill="url(#dashWindows)" opacity=".69"/><path d="M12 183 88 148M12 194 88 159" stroke="#f0dcff" stroke-opacity=".27"/></g>
+          <g transform="translate(875 0)"><polygon points="0 195 91 154 91 432 0 435" fill="url(#dashNear)"/><polygon points="91 154 126 173 126 433 91 432" fill="url(#dashSide)"/><polygon points="0 195 91 154 126 173 35 215" fill="#9769c7"/><rect x="13" y="228" width="63" height="183" fill="url(#dashWindows)" opacity=".63"/></g>
+        </g>
+        <path d="M0 428 Q400 402 800 425T1600 420V440H0Z" fill="#0b0615" opacity=".72"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="dashboard-shell">
+    <header class="dashboard-topbar">
+      <a class="dashboard-brand" href="index.html" aria-label="VG App — início">
+        <span class="dashboard-brand__mark">VG</span>
+        <span class="dashboard-brand__name">VG<span>APP</span></span>
+      </a>
+
+      <nav class="dashboard-nav" aria-label="Navegação do painel">
+        <a class="is-current" href="#visao-geral">Visão geral</a>
+        <a href="#movimentacoes">Movimentações</a>
+        <a href="#contas">Contas</a>
+        <a href="#investimentos">Investimentos</a>
+      </nav>
+
+      <div class="dashboard-user-actions">
+        <div class="dashboard-user">
+          <span class="dashboard-user__avatar" id="avatarUsuario">V</span>
+          <span class="dashboard-user__text"><small>SEU ESPAÇO</small><b id="nomeUsuarioTopo">Visitante</b></span>
+        </div>
+        <button class="dashboard-icon-button" id="botaoSair" type="button" aria-label="Sair da conta" title="Sair">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5.8A1.8 1.8 0 0 0 4 5.8v12.4A1.8 1.8 0 0 0 5.8 20H10M14 8l4 4-4 4M18 12H9"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="visao-geral" class="dashboard-main">
+      <section class="dashboard-welcome dashboard-reveal dashboard-reveal--one">
+        <div>
+          <div class="dashboard-eyebrow"><span></span> SEU UNIVERSO FINANCEIRO</div>
+          <h1>Olá, <span id="nomeUsuario">Visitante</span>.</h1>
+          <p>Uma visão mais clara das suas escolhas e do seu dinheiro.</p>
+        </div>
+        <div class="dashboard-welcome__right">
+          <div class="dashboard-today"><span class="dashboard-today__icon">✦</span><span id="dataAtual">Hoje</span></div>
+          <span class="dashboard-data-mode" id="modoDados"><i></i> DADOS ILUSTRATIVOS</span>
+        </div>
+      </section>
+
+      <section class="dashboard-overview-grid dashboard-reveal dashboard-reveal--two" aria-label="Resumo financeiro">
+        <article class="glass-panel balance-panel">
+          <div class="balance-panel__top">
+            <div>
+              <span class="panel-kicker">PATRIMÔNIO TOTAL</span>
+              <p class="balance-panel__caption" id="legendaSaldo">Visão consolidada das suas contas</p>
+            </div>
+            <button class="privacy-toggle" id="alternarSaldo" type="button" aria-label="Ocultar saldo" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.2-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.2 5.5-9.5 5.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+            </button>
+          </div>
+          <div class="balance-panel__value" id="saldoTotal">R$ 12.840,56</div>
+          <div class="balance-panel__bottom">
+            <span class="balance-panel__change"><i>↗</i> <b id="variacaoSaldo">+8,4%</b> <small>no período</small></span>
+            <span class="balance-panel__updated" id="atualizacaoSaldo">Atualizado agora · demonstração</span>
+          </div>
+          <div class="balance-panel__orb" aria-hidden="true"></div>
+        </article>
+
+        <article class="glass-panel metric-card metric-card--income">
+          <div class="metric-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"/></svg></div>
+          <span class="panel-kicker">ENTRADAS DO MÊS</span>
+          <strong id="entradasMes">R$ 5.250,00</strong>
+          <small><i></i> Receitas recebidas</small>
+        </article>
+
+        <article class="glass-panel metric-card metric-card--expense">
+          <div class="metric-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/></svg></div>
+          <span class="panel-kicker">SAÍDAS DO MÊS</span>
+          <strong id="despesasMes">R$ 2.180,40</strong>
+          <small><i></i> Despesas realizadas</small>
+        </article>
+
+        <article class="glass-panel metric-card metric-card--investments">
+          <div class="metric-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 5-5 3.5 3.5L20 7M14.5 7H20v5.5"/></svg></div>
+          <span class="panel-kicker">INVESTIMENTOS</span>
+          <strong id="totalInvestido">R$ 3.400,00</strong>
+          <small><i></i> Patrimônio investido</small>
+        </article>
+      </section>
+
+      <div class="dashboard-content-grid">
+        <div class="dashboard-primary-column">
+          <section class="glass-panel chart-panel dashboard-reveal dashboard-reveal--three" aria-labelledby="tituloFluxo">
+            <div class="panel-heading">
+              <div><span class="panel-kicker">MOVIMENTAÇÃO</span><h2 id="tituloFluxo">Fluxo financeiro</h2><p>Entradas e saídas ao longo dos últimos meses.</p></div>
+              <span class="chart-legend"><i class="legend-income"></i> Entradas <i class="legend-expense"></i> Saídas</span>
+            </div>
+            <div class="chart-area" id="graficoFluxo" aria-label="Gráfico ilustrativo de entradas e saídas">
+              <div class="chart-y-labels"><span>6 mil</span><span>4 mil</span><span>2 mil</span><span>0</span></div>
+              <div class="chart-bars">
+                <div class="chart-gridlines"><i></i><i></i><i></i><i></i></div>
+                <div class="chart-month"><div class="chart-month__bars"><i class="bar-income" style="height:48%"></i><i class="bar-expense" style="height:28%"></i></div><span>JUN</span></div>
+                <div class="chart-month"><div class="chart-month__bars"><i class="bar-income" style="height:61%"></i><i class="bar-expense" style="height:34%"></i></div><span>JUL</span></div>
+                <div class="chart-month"><div class="chart-month__bars"><i class="bar-income" style="height:55%"></i><i class="bar-expense" style="height:39%"></i></div><span>AGO</span></div>
+                <div class="chart-month"><div class="chart-month__bars"><i class="bar-income" style="height:73%"></i><i class="bar-expense" style="height:43%"></i></div><span>SET</span></div>
+                <div class="chart-month"><div class="chart-month__bars"><i class="bar-income" style="height:66%"></i><i class="bar-expense" style="height:36%"></i></div><span>OUT</span></div>
+                <div class="chart-month"><div class="chart-month__bars"><i class="bar-income" style="height:86%"></i><i class="bar-expense" style="height:47%"></i></div><span>NOV</span></div>
+              </div>
+            </div>
+            <div class="chart-footnote"><span>Os valores serão preenchidos pelas movimentações da sua conta.</span><b>DEMONSTRAÇÃO</b></div>
+          </section>
+
+          <section class="glass-panel transactions-panel dashboard-reveal dashboard-reveal--four" id="movimentacoes" aria-labelledby="tituloTransacoes">
+            <div class="panel-heading panel-heading--compact">
+              <div><span class="panel-kicker">ATIVIDADE RECENTE</span><h2 id="tituloTransacoes">Últimas movimentações</h2></div>
+              <button class="text-button" type="button" id="verTodasTransacoes">Ver todas <span>↗</span></button>
+            </div>
+            <div class="transaction-list" id="listaTransacoes" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <aside class="dashboard-secondary-column">
+          <section class="glass-panel accounts-panel dashboard-reveal dashboard-reveal--three" id="contas" aria-labelledby="tituloContas">
+            <div class="panel-heading panel-heading--compact">
+              <div><span class="panel-kicker">CONEXÕES</span><h2 id="tituloContas">Minhas contas</h2></div>
+              <span class="connection-indicator" id="statusPluggy"><i></i> Aguardando</span>
+            </div>
+            <div id="listaBancos" class="bank-list">
+              <div class="bank-empty-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12 16 4l12 8M7 13v12m6-12v12m6-12v12m6-12v12M4 27h24"/></svg></div>
+              <b>Nenhuma conta carregada</b>
+              <p>Quando a integração Pluggy estiver conectada e o backend enviar os dados, suas contas aparecerão aqui.</p>
+            </div>
+            <button class="outline-action" type="button" id="botaoConectarBanco"><span>＋</span> Conectar banco</button>
+          </section>
+
+          <section class="glass-panel spending-panel dashboard-reveal dashboard-reveal--four" aria-labelledby="tituloDespesas">
+            <div class="panel-heading panel-heading--compact">
+              <div><span class="panel-kicker">ONDE SEU DINHEIRO VAI</span><h2 id="tituloDespesas">Despesas por categoria</h2></div>
+            </div>
+            <div class="spending-summary"><div class="spending-donut" id="graficoCategorias"><div><b id="totalCategorias">R$ 2.180</b><small>no mês</small></div></div><div id="legendaCategorias" class="spending-legend"></div></div>
+          </section>
+
+          <section class="glass-panel investments-panel dashboard-reveal dashboard-reveal--five" id="investimentos" aria-labelledby="tituloInvestimentos">
+            <div class="panel-heading panel-heading--compact"><div><span class="panel-kicker">SEU PATRIMÔNIO</span><h2 id="tituloInvestimentos">Investimentos</h2></div><span class="investment-symbol">✧</span></div>
+            <div class="investment-total" id="resumoInvestimentos">R$ 3.400,00</div>
+            <p class="muted-copy">Posições e rendimentos serão organizados aqui.</p>
+            <div class="investment-progress"><span style="width:64%"></span></div>
+            <div class="investment-foot"><span>Carteira conectada à Pluggy</span><b id="quantidadeInvestimentos">Aguardando dados</b></div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="glass-panel bills-panel dashboard-reveal dashboard-reveal--five" aria-labelledby="tituloFaturas">
+        <div class="panel-heading panel-heading--compact">
+          <div><span class="panel-kicker">PLANEJAMENTO</span><h2 id="tituloFaturas">Contas e faturas</h2><p>Organize os próximos pagamentos em um só lugar.</p></div>
+          <div class="bills-actions"><button class="outline-action outline-action--small" type="button" data-open-bill="fatura">＋ Adicionar fatura</button><button class="solid-action solid-action--small" type="button" data-open-bill="conta">＋ Adicionar conta</button></div>
+        </div>
+        <div class="bill-list" id="listaContasPagar"><div class="bill-empty">Suas contas adicionadas e os próximos vencimentos aparecerão aqui.</div></div>
+      </section>
+
+      <div class="dashboard-bottom-note"><span class="bottom-note-shield">✧</span><span>Seus dados bancários devem ser consultados pelo backend. O VG App não precisa receber suas credenciais bancárias.</span><span class="bottom-note-tag">VG APP · PORTFÓLIO</span></div>
+    </main>
+  </div>
+
+  <div class="dashboard-modal" id="modalLancamento" aria-hidden="true">
+    <div class="dashboard-modal__backdrop" data-close-modal></div>
+    <section class="dashboard-modal__card glass-panel" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+      <button class="dashboard-modal__close" type="button" data-close-modal aria-label="Fechar">×</button>
+      <span class="panel-kicker">PLANEJAMENTO FINANCEIRO</span>
+      <h2 id="tituloModal">Adicionar lançamento</h2>
+      <p class="muted-copy">Preencha os dados para organizar seu próximo pagamento.</p>
+      <form id="formLancamento" class="bill-form">
+        <input type="hidden" id="tipoLancamento" value="conta">
+        <label>Nome da conta ou fatura<input id="nomeLancamento" type="text" maxlength="70" placeholder="Ex.: Energia, cartão, internet" required></label>
+        <div class="bill-form__row">
+          <label>Valor (R$)<input id="valorLancamento" type="number" min="0.01" step="0.01" placeholder="0,00" required></label>
+          <label>Data de vencimento<input id="dataLancamento" type="date" required></label>
+        </div>
+        <label>Categoria<select id="categoriaLancamento"><option value="Moradia">Moradia</option><option value="Cartão">Cartão</option><option value="Transporte">Transporte</option><option value="Alimentação">Alimentação</option><option value="Assinaturas">Assinaturas</option><option value="Saúde">Saúde</option><option value="Outros">Outros</option></select></label>
+        <p class="bill-form__message" id="mensagemLancamento" role="status" aria-live="polite"></p>
+        <div class="bill-form__actions"><button type="button" class="outline-action" data-close-modal>Cancelar</button><button type="submit" class="solid-action">Adicionar ao painel <span>↗</span></button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="dashboard-toast" id="dashboardToast" role="status" aria-live="polite"></div>
+
+  <div class="vg-transition-curtain" id="vgPageTransition" aria-hidden="true"><canvas class="vg-transition-embers" id="vgBurnCanvas"></canvas></div>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</body>
+</html>

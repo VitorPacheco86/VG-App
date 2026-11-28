@@ -1,0 +1,199 @@
+/* Login VG App — usa os componentes visuais compartilhados do cadastro. */
+.login-body .signup-main {
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 450px);
+  gap: clamp(52px, 7vw, 108px);
+  width: min(calc(100% - 96px), 1160px);
+}
+
+.login-body .signup-intro h1 {
+  max-width: 660px;
+  font-size: clamp(46px, 5.7vw, 74px);
+}
+
+.login-body .signup-intro__description {
+  max-width: 495px;
+}
+
+.login-body .login-visual {
+  width: min(100%, 465px);
+  height: 280px;
+  margin-top: 27px;
+}
+
+.login-body .login-card {
+  padding: 30px 31px 25px;
+  transform: translateZ(0);
+}
+
+.login-body .login-card__rule {
+  height: 2px;
+  margin: 17px 0 27px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(210, 183, 255, .1);
+}
+
+.login-body .login-card__rule span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8152bd, #d5b3ff 62%, rgba(213, 179, 255, .12));
+  box-shadow: 0 0 13px rgba(186, 139, 244, .6);
+}
+
+.login-body .login-card .signup-card__heading {
+  margin-bottom: 26px;
+}
+
+.login-body .login-card .signup-card__heading h2 {
+  font-size: 31px;
+}
+
+.login-body .login-card .signup-field {
+  margin-bottom: 17px;
+}
+
+.login-body .login-card .signup-field__control {
+  min-height: 54px;
+}
+
+.login-body .login-card .signup-field input {
+  font-size: 12px;
+}
+
+.login-body .login-message {
+  min-height: 22px;
+  margin: 2px 0 9px;
+}
+
+.login-body .login-card .signup-submit {
+  min-height: 55px;
+  margin-top: 1px;
+}
+
+.login-body .login-card__security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 20px;
+  color: #847493;
+  font-size: 9px;
+}
+
+.login-body .login-card__security span {
+  color: #c8a4f5;
+  font-size: 15px;
+  text-shadow: 0 0 12px rgba(183, 140, 242, .7);
+}
+
+.login-body .signup-card__footer {
+  margin-top: 21px;
+}
+
+.login-body .signup-footer {
+  margin-top: 0;
+}
+
+@media (max-width: 1000px) {
+  .login-body .signup-main {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 430px);
+    gap: 40px;
+    width: min(calc(100% - 64px), 900px);
+  }
+
+  .login-body .signup-intro h1 {
+    font-size: clamp(42px, 5.2vw, 59px);
+  }
+
+  .login-body .login-visual {
+    width: 110%;
+    transform: scale(.9);
+    transform-origin: left center;
+  }
+}
+
+@media (max-width: 760px) {
+  .login-body .signup-main {
+    grid-template-columns: 1fr;
+    width: min(calc(100% - 40px), 510px);
+    gap: 22px;
+    padding-top: 124px;
+  }
+
+  .login-body .signup-intro {
+    text-align: center;
+  }
+
+  .login-body .signup-intro h1 {
+    margin-top: 17px;
+    font-size: clamp(38px, 8vw, 51px);
+  }
+
+  .login-body .signup-intro__description {
+    margin: 15px auto 0;
+    font-size: 12px;
+  }
+
+  .login-body .login-visual {
+    width: 100%;
+    max-width: 430px;
+    height: 205px;
+    margin: 8px auto 0;
+    transform: scale(.82);
+    transform-origin: center;
+  }
+
+  .login-body .signup-assurance {
+    justify-content: center;
+    margin: -4px auto 0;
+  }
+
+  .login-body .login-card {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-body .signup-main {
+    width: calc(100% - 30px);
+    padding-top: 112px;
+  }
+
+  .login-body .signup-intro h1 {
+    font-size: clamp(36px, 9vw, 45px);
+  }
+
+  .login-body .login-visual {
+    height: 165px;
+    width: 125%;
+    margin-top: 3px;
+    margin-left: -12.5%;
+    transform: scale(.69);
+  }
+
+  .login-body .signup-assurance {
+    margin-top: -11px;
+    font-size: 9px;
+  }
+
+  .login-body .login-card {
+    padding: 24px 20px 22px;
+    border-radius: 21px;
+  }
+
+  .login-body .login-card .signup-card__heading h2 {
+    font-size: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-body .login-visual .signup-visual__orbit,
+  .login-body .login-visual .signup-visual__core,
+  .login-body .login-visual .signup-float,
+  .login-body .login-visual .signup-cityscape rect {
+    animation: none !important;
+  }
+}
