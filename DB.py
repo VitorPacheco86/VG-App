@@ -10,6 +10,7 @@ cur.execute("""CREATE TABLE IF NOT EXISTS Usuarios_logados (
             id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
             usuario TEXT NOT NULL,
             senha TEXT NOT NULL,
+            token_hash TEXT,
             plugID TEXT
             )""")
 
@@ -33,9 +34,9 @@ def cadastrar_usuario(nome, password):
         print("Usuario já existe")   
         cadastrado = False 
 
-def verificacao_usuario(nome_l, senha_l):
+def verificacao_usuario(nome_l, senha_l, token):
     global cadastrado
-    cur.execute("SELECT id FROM Usuarios_logados WHERE usuario = ? AND senha = ?", (nome_l, senha_l))
+    cur.execute("SELECT id FROM Usuarios_logados WHERE usuario = ? AND senha = ? AND token_hash = ?", (nome_l, senha_l, token))
     resultado = cur.fetchone()
 
     if resultado:

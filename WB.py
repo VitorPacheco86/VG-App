@@ -4,6 +4,9 @@ import websockets
 import DB
 import integracao_pluggy as Pluggy
 import sqlite3
+import main
+import secrets
+import hashlib
 
 con = sqlite3.connect("database.db")
 cur = con.cursor()
@@ -21,6 +24,14 @@ async def servidor(websocket):
     usuario_id = None
 
     async for mesagem in websocket:
+        # user token
+        def user_token():
+            token = secrets.token_urlsafe(32)
+            token_hash = hashlib.sha256(token.encode()).hexdigest()
+
+            return token_hash
+        User_hash_token = user_token()
+
         # PARTE DE CADASTRO DE USUARIO
         dados = json.loads(mesagem)
         tipo = dados["tipo"]
@@ -29,6 +40,9 @@ async def servidor(websocket):
             novo_id = DB.cadastrar_usuario(dados["nome"], dados["senha"])
             if novo_id:
                 usuario_id = novo_id
+                cur.execute("UPDATE Usuarios_logados SET token_hash = ? WHERE id = ?", (User_hash_token, usuario_id))
+                con.commit()
+
                 resposta = {
                     "status": "sucesso_cadastro",
                     "usuario": dados["nome"]
@@ -37,11 +51,11 @@ async def servidor(websocket):
 
         # PARTE DE LOGIN DO USUARIO
         if dados["tipo"] == "login":
-
-            id_encontrado = DB.verificacao_usuario(dados["nome"], dados["senha"])
+            id_encontrado = DB.verificacao_usuario(dados["nome"], dados["senha"], User_hash_token)
             if id_encontrado:
                 usuario_id = id_encontrado
                 print("Usuario:", dados["nome"])
+
 
                 resposta = {
                     "status": "sucesso",
@@ -89,12 +103,28 @@ async def servidor(websocket):
                 resposta = {"status": "item_salvo"}
                 print("item salvo, usuario:", usuario_id)
 
-        elif tipo == "autenticar_dashboard":
-            
-            resposta = {
-                "statius": "dashboard_autenticado",
-                "usuario": ""
-            }
+        # consultar dados do usurario por id
+        def autenticacao(ID):
+            cur.execute("SELECT usuario FROM Usuarios_logados WHERE id = ?", (ID, ))
+            resultado = cur.fetchone()
+
+            return resultado
+
+        
+        # sistema focado para o dashboard (1 = autenticação)
+        if tipo == "autenticar_dashboard":
+            Autenticacao_Usuario = autenticacao(usuario_id)
+            if Autenticacao_Usuario:
+                print("autenticar dashboard = ok")
+                resposta = {
+                    "status": "dashboard_autenticado",
+                    "usuario": Autenticacao_Usuario[0]
+                }
+            else:
+                resposta = {
+                    "status": "erro_autenticacao",
+                    "mensagem": "Usuário não encontrado"
+                }
 
         await websocket.send(json.dumps(resposta))
 
