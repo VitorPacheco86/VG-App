@@ -16,12 +16,12 @@ password = ""
 plugID = ""
 resposta = {}
 server_on = False
+usuario_id = None
 
 async def servidor(websocket):
-    global nome, password, resposta
+    global nome, password, resposta, usuario_id
 
     print("cliente conectado")
-    usuario_id = None
 
     async for mesagem in websocket:
         # user token

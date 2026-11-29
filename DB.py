@@ -13,7 +13,7 @@ cur.execute("""CREATE TABLE IF NOT EXISTS Usuarios_logados (
             token_hash TEXT,
             plugID TEXT
             )""")
-
+# cur.execute("DROP TABLE Usuarios_logados")
 def cadastrar_usuario(nome, password):
     global cadastrado, usuario_id_atual
     cur.execute("SELECT usuario FROM Usuarios_logados WHERE usuario = ?", (nome,))

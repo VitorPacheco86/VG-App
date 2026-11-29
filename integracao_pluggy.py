@@ -59,22 +59,50 @@ def obter_api_key():
 def gerar_connect_token(usuario_id):
 
     api_key = obter_api_key()
+    # depois do servidor da pluggy ter caido
+    for tentativa in range(3):
+        try:
+            resposta = requests.post(
+                f"{URL}/connect_token",
+                headers={
+                    "X-API-KEY": api_key
+                },
+                json={
+                    "options": {
+                        "clientUserId": str(usuario_id)
+                    }
+                },
+                timeout=(10, 45)
+            )
 
-    resposta = requests.post(
-        f"{URL}/connect_token",
+            if resposta.status_code in (502, 503, 504):
+                if tentativa < 2:
+                    time.sleep(2 * tentativa)
+                    continue
+
+            resposta.raise_for_status()
+
+            dados = resposta.json()
+
+            return dados["accessToken"]
+        except (
+            requests.exceptions.Timeout,
+            requests.exceptions.ConnectionError
+        ):
+            if tentativa == 2:
+                raise
+            time.sleep(2 ** tentativa)
+
+def obter_contas(item_id, api_key):
+    resposta = requests.get(
+        "https://api.pluggy.ai/accounts",
         headers={
             "X-API-KEY": api_key
         },
-        json={
-            "options": {
-                "clientUserId": str(usuario_id)
-            }
+        params={
+            "itemId": item_id
         },
         timeout=20
     )
-
     resposta.raise_for_status()
-
-    dados = resposta.json()
-
-    return dados["accessToken"]
+    return resposta.json()
