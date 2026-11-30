@@ -93,16 +93,21 @@ def gerar_connect_token(usuario_id):
                 raise
             time.sleep(2 ** tentativa)
 
-def obter_contas(item_id, api_key):
+def obter_contas(item_id, api_key, tipo=None):
+    parametro = {
+        "itemId": item_id
+    }
+    if tipo:
+        parametro["type"] = tipo
+
     resposta = requests.get(
         "https://api.pluggy.ai/accounts",
         headers={
             "X-API-KEY": api_key
         },
-        params={
-            "itemId": item_id
-        },
+        params=parametro,
         timeout=20
     )
     resposta.raise_for_status()
     return resposta.json()
+

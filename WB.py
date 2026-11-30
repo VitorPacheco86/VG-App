@@ -4,7 +4,6 @@ import websockets
 import DB
 import integracao_pluggy as Pluggy
 import sqlite3
-import main
 import secrets
 import hashlib
 
@@ -18,10 +17,15 @@ resposta = {}
 server_on = False
 usuario_id = None
 
-async def servidor(websocket):
+async def servidor(websocket, controlador):
     global nome, password, resposta, usuario_id
 
     print("cliente conectado")
+
+    # encaminhar mensagens para o main
+    contexto = {
+        "usuario_id": None
+    }    
 
     async for mesagem in websocket:
         # user token
@@ -32,9 +36,17 @@ async def servidor(websocket):
             return token_hash
         User_hash_token = user_token()
 
-        # PARTE DE CADASTRO DE USUARIO
+        # configuração de
         dados = json.loads(mesagem)
         tipo = dados["tipo"]
+
+        resposta_main = await controlador(dados, contexto)
+        if resposta_main is not None:
+            await websocket.send(
+                json.dumps(resposta_main, ensure_ascii=False)
+            )
+            
+        # PARTE DE CADASTRO DE USUARIO
         if tipo == "cadastro":
 
             novo_id = DB.cadastrar_usuario(dados["nome"], dados["senha"])
@@ -61,6 +73,7 @@ async def servidor(websocket):
                     "status": "sucesso",
                     "usuario": dados["nome"]
                 }
+                return usuario_id
         # gerar connect token
         elif tipo == "gerar_connect_token":
             if usuario_id is None:
@@ -131,13 +144,15 @@ async def servidor(websocket):
 def pegar_dados():
     return nome, password
 
-async def main():
+async def iniciar_servidor(controlador):
+
+    async def hanlder(websocket):
+        await servidor(websocket, controlador)
     async with websockets.serve(
-        servidor,
+        hanlder,
         "localhost",
         8765
     ):
         print("Servidor iniciado")
                 
         await asyncio.Future()
-asyncio.run(main())
