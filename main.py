@@ -12,6 +12,7 @@ cur = con.cursor()
 
 # variaveis globais
 usuario_id = None
+user_banco = False
 
 # decode do WB
 def processamento_dados():
@@ -30,10 +31,20 @@ def processamento_dados():
     resultado_token = resultado_token[0]
 
 
+
     # integração pluggy (TOKEN)
     def pluggy_account():
+        global user_banco
+
         if resultado_token is None:
             print("Usuario não cadastrou uma conta bancaria")
+            user_banco = False
+
+            return
+        elif resultado_token:
+            user_banco = True
+            print("Usuario cadastrou uma conta")
+
             return
 
         # requisição do token da pluggy
@@ -42,15 +53,17 @@ def processamento_dados():
 
         # transforma a tupla numa string
         plug_token = plug_token[0]
+     
 
         # api key
         api_key = pluggy.obter_api_key()
 
         # coletar informações da conta bancaria
-        contas = pluggy.obter_contas(plug_token, api_key)
-        print(contas)
+        contas = pluggy.obter_contas(plug_token, api_key, "BANK")
+        for conta in contas["results"]:
+            return conta
 
-        return contas
+        
     pluggy_account()
 
 # CRIAÇÃO DAS PONTES
@@ -60,23 +73,36 @@ async def processar_mensagem(dados, context):
     if tipo == "obter_dados_dashboard":
         contas = processamento_dados()
 
-        return {
-            "status": "dashboard_dados",
-            "dados": {
-                "resumo": {},
-                "contas": [
-                    {
-                        "id": None,
-                        "nome": "Conta corrente",
-                        "banco": None,
-                        "saldo": None,
-                        "tipo": None,
-                        "numero": None,
-                        "moeda": None
-                    }
-                ]
+        if usuario_id is None:
+            return {
+                "status": "erro_autenticacao"
             }
-        }
+
+        banco_conectado = user_banco
+
+        if banco_conectado:
+            return {
+                "status": "dashboard_dados",
+                "dados": {
+                    "resumo": {},
+                    "contas": [
+                        {
+                            "id": usuario_id,
+                            "nome": "Conta corrente",
+                            "banco": contas.get("name"),
+                            "saldo": contas.get("balance"),
+                            "tipo": None,
+                            "numero": None,
+                            "moeda": contas.get("currencyCode")
+                        }
+                    ]
+                }
+            }
+        else:
+            return {
+                "status": "dashboard_dados",
+                "banco_conectado": False
+            }
 
 # inicialização do servidor
 async def main():

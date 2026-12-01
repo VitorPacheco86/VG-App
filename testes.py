@@ -32,7 +32,8 @@ api = pluggy.obter_api_key()
 contas = pluggy.obter_contas(resultado, api, "BANK")
 
 for conta in contas["results"]:
-    print("Nome:", conta.get("name"))
-    print("titular", conta.get("owner"))
-    print("saldo:", conta.get("balance"))
-    print("moeda:", conta.get("currencyCode"))
+    # print("Nome:", conta.get("name"))
+    # print("titular", conta.get("owner"))
+    # print("saldo:", conta.get("balance"))
+    # print("moeda:", conta.get("currencyCode"))
+    print(conta)

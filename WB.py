@@ -13,7 +13,7 @@ cur = con.cursor()
 nome = ""
 password = ""
 plugID = ""
-resposta = {}
+resposta = None
 server_on = False
 usuario_id = None
 
@@ -40,15 +40,18 @@ async def servidor(websocket, controlador):
         dados = json.loads(mesagem)
         tipo = dados["tipo"]
 
-        resposta_main = await controlador(dados, contexto)
-        if resposta_main is not None:
-            await websocket.send(
-                json.dumps(resposta_main, ensure_ascii=False)
-            )
+        # dados do main
+        if tipo == "obter_dados_dashboard":
+            resposta_main = await controlador(dados, contexto)
+
+            if resposta_main is not None:
+                await websocket.send(
+                    json.dumps(resposta_main, ensure_ascii=False)
+                )
+            continue
             
         # PARTE DE CADASTRO DE USUARIO
         if tipo == "cadastro":
-
             novo_id = DB.cadastrar_usuario(dados["nome"], dados["senha"])
             if novo_id:
                 usuario_id = novo_id
@@ -139,7 +142,10 @@ async def servidor(websocket, controlador):
                     "mensagem": "Usuário não encontrado"
                 }
 
-        await websocket.send(json.dumps(resposta))
+        if resposta is not None:
+            await websocket.send(
+                json.dumps(resposta, ensure_ascii=False)
+            )
 
 def pegar_dados():
     return nome, password
