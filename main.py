@@ -1,107 +1,123 @@
 import WB
-import DB
+import cadastro
 import integracao_pluggy as pluggy
 import asyncio
-import json
+import login
 import sqlite3
-import requests
+import secrets
+import hashlib
 
-# banco de daos
-con = sqlite3.connect("database.db")
-cur = con.cursor()
 
 # variaveis globais
-usuario_id = None
-user_banco = False
-
+user_banco = False 
+    
 # decode do WB
-def processamento_dados():
-    global usuario_id
-
-
-    usuario_id = WB.usuario_id
-
+def processamento_dados(usuario_id):
     if usuario_id is None:
         print("Nenhum usuário autenticado!")
-        return
+        return {
+            "banco_conectado": False,
+            "contas": []
+        }
     
     # busca ID da conexão pluggy
-    cur.execute("SELECT token_hash FROM Usuarios_logados WHERE id = ?", (usuario_id, ))
-    resultado_token = cur.fetchone()
-    resultado_token = resultado_token[0]
+    with sqlite3.connect("database.db") as con:
+        cur = con.cursor()
 
+        cur.execute("SELECT plugID FROM Usuarios_logados WHERE id = ?", (usuario_id, ))
+        resultado_token = cur.fetchone()
+
+    if resultado_token is None or resultado_token[0] is None:
+        return {
+            "banco_conectado": False,
+            "contas": []
+        }
 
 
     # integração pluggy (TOKEN)
-    def pluggy_account():
-        global user_banco
+    if resultado_token is None or resultado_token[0] is None:
+        print("Usuario não conectou um banco")
 
-        if resultado_token is None:
-            print("Usuario não cadastrou uma conta bancaria")
-            user_banco = False
+        return {
+            "banco_conectado": False,
+            "contas": []
+        }
 
-            return
-        elif resultado_token:
-            user_banco = True
-            print("Usuario cadastrou uma conta")
+    # dupla demoniaca (pluggy token e api)
+    plug_token = resultado_token[0]
+    api_key = pluggy.obter_api_key()
 
-            return
 
-        # requisição do token da pluggy
-        cur.execute("SELECT plugID FROM Usuarios_logados WHERE id = ? AND token_hash = ?", (usuario_id, resultado_token))
-        plug_token = cur.fetchone()
+    # coletar informações da conta bancaria
+    contas = pluggy.obter_contas(plug_token, api_key, "BANK")
+    lista_contas = contas.get("results", [])
 
-        # transforma a tupla numa string
-        plug_token = plug_token[0]
-     
+    return {
+        "banco_conectado": True,
+        "contas": lista_contas
+    }
 
-        # api key
-        api_key = pluggy.obter_api_key()
-
-        # coletar informações da conta bancaria
-        contas = pluggy.obter_contas(plug_token, api_key, "BANK")
-        for conta in contas["results"]:
-            return conta
-
-        
-    pluggy_account()
 
 # CRIAÇÃO DAS PONTES
 async def processar_mensagem(dados, context):
     tipo = dados.get("tipo")
 
+    usuario_id = context.get("usuario_id")
+
     if tipo == "obter_dados_dashboard":
-        contas = processamento_dados()
 
         if usuario_id is None:
             return {
                 "status": "erro_autenticacao"
             }
 
-        banco_conectado = user_banco
+        try:
+            # processa info sem bloquear o wb
+            resultado = await asyncio.to_thread(
+                processamento_dados,
+                usuario_id
+            )
+            # organizar as contas para o javascript
+            contas_formatadas = []
 
-        if banco_conectado:
-            return {
+            for conta in resultado["contas"]:
+                contas_formatadas.append({
+                    "id": conta.get("id"),
+                    "nome": conta.get("name"),
+                    "banco": None,
+                    "saldo": conta.get("balance"),
+                    "tipo": conta.get("subtype"),
+                    "numero": conta.get("number"),
+                    "moeda": conta.get("currencyCode")
+                })
+
+            resposta = {
                 "status": "dashboard_dados",
+                "banco_conectado": resultado["banco_conectado"],
+
                 "dados": {
-                    "resumo": {},
-                    "contas": [
-                        {
-                            "id": usuario_id,
-                            "nome": "Conta corrente",
-                            "banco": contas.get("name"),
-                            "saldo": contas.get("balance"),
-                            "tipo": None,
-                            "numero": None,
-                            "moeda": contas.get("currencyCode")
-                        }
-                    ]
+                    "resumo": {
+                        "saldo_total": contas_formatadas["saldo"],
+                        "entrada_mes": 100.00,
+                        "saida_mes": 0,
+                        "total_investido": 0
+                    },
+                    "contas": contas_formatadas,
+                    "transacoes": [],
+                    "despesas_categoria": [],
+                    "fluxo_mensal": [],
+                    "investimentos": [],
+                    "contas_pagar": []                    
                 }
             }
-        else:
+
+            return resposta
+        except Exception as erro:
+            print("Erro ao processar dashboard", erro)
+
             return {
-                "status": "dashboard_dados",
-                "banco_conectado": False
+                "status": "erro_dashboard",
+                "mensagem": "Não foi possivel carregar os dados"
             }
 
 # inicialização do servidor

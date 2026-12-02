@@ -34,14 +34,16 @@ def cadastrar_usuario(nome, password):
         print("Usuario já existe")   
         cadastrado = False 
 
-def verificacao_usuario(nome_l, senha_l, token):
+def verificacao_usuario(nome_l, senha_l):
     global cadastrado
-    cur.execute("SELECT id FROM Usuarios_logados WHERE usuario = ? AND senha = ? AND token_hash = ?", (nome_l, senha_l, token))
+    cur.execute("SELECT id FROM Usuarios_logados WHERE usuario = ? AND senha = ?", (nome_l, senha_l))
     resultado = cur.fetchone()
 
     if resultado:
         print("USUARIO ENCONTRADO")
         cadastrado = True
+        return resultado[0]
     else:
         print("USUARIO NÃO ENCONTRADO")
         cadastrado = False
+        return None

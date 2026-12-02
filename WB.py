@@ -1,10 +1,10 @@
 import asyncio
 import json
 import websockets
-import DB
+import cadastro
+import login
 import integracao_pluggy as Pluggy
 import sqlite3
-import secrets
 import hashlib
 
 con = sqlite3.connect("database.db")
@@ -14,138 +14,145 @@ nome = ""
 password = ""
 plugID = ""
 resposta = None
-server_on = False
+token_hash = None
 usuario_id = None
 
+def buscar_usuartio_token(token):
+    if not token:
+        return None
+
+    token_hash_js = hashlib.sha256(token.encode()).hexdigest()
+
+    with sqlite3.connect("database.db") as con:
+        cur = con.cursor()
+
+        cur.execute("SELECT id, usuario FROM Usuarios_logados WHERE token_hash = ?", (token_hash_js, ))
+        resultado_token = cur.fetchone()
+    return resultado_token
+
 async def servidor(websocket, controlador):
-    global nome, password, resposta, usuario_id
+    global nome, password, resposta, usuario_id, token_hash
 
     print("cliente conectado")
 
-    # encaminhar mensagens para o main
+    # novo usuarioId
     contexto = {
         "usuario_id": None
     }    
 
     async for mesagem in websocket:
-        # user token
-        def user_token():
-            token = secrets.token_urlsafe(32)
-            token_hash = hashlib.sha256(token.encode()).hexdigest()
-
-            return token_hash
-        User_hash_token = user_token()
-
-        # configuração de
         dados = json.loads(mesagem)
         tipo = dados["tipo"]
 
-        # dados do main
-        if tipo == "obter_dados_dashboard":
-            resposta_main = await controlador(dados, contexto)
-
-            if resposta_main is not None:
-                await websocket.send(
-                    json.dumps(resposta_main, ensure_ascii=False)
-                )
-            continue
-            
-        # PARTE DE CADASTRO DE USUARIO
         if tipo == "cadastro":
-            novo_id = DB.cadastrar_usuario(dados["nome"], dados["senha"])
-            if novo_id:
-                usuario_id = novo_id
-                cur.execute("UPDATE Usuarios_logados SET token_hash = ? WHERE id = ?", (User_hash_token, usuario_id))
-                con.commit()
+            resposta = cadastro.cadastrar(dados["nome"], dados["senha"])
+            # usuario id global
+            if resposta.get("status") == "sucesso_cadastro":
+                usuario_id = resposta["usuario_id"]
+                token_hash = resposta["token_hash"]
+                contexto["usuario_id"] = usuario_id
+            
+        # ---------------------- LOGIN -------------------------
+        if tipo == "login":
+            resposta = login.login(dados["nome"], dados["senha"])
 
-                resposta = {
-                    "status": "sucesso_cadastro",
-                    "usuario": dados["nome"]
-                }
-                print("Usuario cadastrado:", dados["nome"])
+            if resposta.get("status") == "sucesso_login":
+                contexto["usuario_id"] = resposta.get("usuario_id")
 
-        # PARTE DE LOGIN DO USUARIO
-        if dados["tipo"] == "login":
-            id_encontrado = DB.verificacao_usuario(dados["nome"], dados["senha"], User_hash_token)
-            if id_encontrado:
-                usuario_id = id_encontrado
-                print("Usuario:", dados["nome"])
+            await websocket.send(
+                json.dumps(resposta, ensure_ascii=False)
+            )
+            
 
-
-                resposta = {
-                    "status": "sucesso",
-                    "usuario": dados["nome"]
-                }
-                return usuario_id
-        # gerar connect token
+        # ---------------------------- CONNECT TOKEN -----------------------
         elif tipo == "gerar_connect_token":
+            usuario_id = contexto.get("usuario_id")
             if usuario_id is None:
                 resposta = {
                     "status": "erro_connect_token",
-                    "mensagem": "Faça login primeiro"
+                    "mensagem": "faça login primeiro"
                 }
-            else: 
+            else:
                 try:
-                    token = await asyncio.to_thread(
+                    token_pluggy = await asyncio.to_thread(
                         Pluggy.gerar_connect_token,
                         usuario_id
                     )
                     resposta = {
                         "status": "connect_token",
-                        "connectToken": token
+                        "connectToken": token_pluggy
                     }
-
-                    print("Connect Token gerado!")
-
+                    print("token gerado")
                 except Exception as erro:
-                    print("Erro ao gerar Connect Token:", erro)
+                    print("Erro pluggy", erro)
 
                     resposta = {
                         "status": "erro_connect_token",
-                        "mensagem": "Não foi possível gerar o Connect Token."
+                        "mensagem": "não foi possivel conectar pluggy"
                     }
-        # salvar id
+
+        # -------------------------------- SALVAR ITEM PLUGGY -----------------------
         elif tipo == "salvar_item_pluggy":
+            usuario_id = contexto.get("usuario_id")
             if usuario_id == None:
                 resposta = {
                     "status": "erro_item",
                     "mensagem": "Faça login primeiro"
                 }
             else:
-                cur.execute(
-                    "UPDATE Usuarios_logados SET plugID = ? WHERE id = ?", (dados["item_id"], usuario_id)
-                )
+                cur.execute("UPDATE Usuarios_logados SET plugID = ? WHERE id = ?", (dados["item_id"], usuario_id))
+
                 con.commit()
                 resposta = {"status": "item_salvo"}
                 print("item salvo, usuario:", usuario_id)
 
-        # consultar dados do usurario por id
-        def autenticacao(ID):
-            cur.execute("SELECT usuario FROM Usuarios_logados WHERE id = ?", (ID, ))
-            resultado = cur.fetchone()
-
-            return resultado
-
-        
-        # sistema focado para o dashboard (1 = autenticação)
+        # ------------------------ AUTENTICAR DASHBOARD -------------------
         if tipo == "autenticar_dashboard":
-            Autenticacao_Usuario = autenticacao(usuario_id)
-            if Autenticacao_Usuario:
-                print("autenticar dashboard = ok")
+            token = dados.get("session_token")
+
+            usuario = await asyncio.to_thread(
+                buscar_usuartio_token,
+                token
+            )
+
+            if usuario:
+                contexto["usuario_id"] = usuario[0]
+
                 resposta = {
                     "status": "dashboard_autenticado",
-                    "usuario": Autenticacao_Usuario[0]
+                    "usuario": usuario[1]
                 }
+                print("dashboard autenticado para:", usuario[1])
             else:
+                contexto["usuario_id"] = None
                 resposta = {
                     "status": "erro_autenticacao",
-                    "mensagem": "Usuário não encontrado"
+                    "mensagem": "sessão invalida"
                 }
 
-        if resposta is not None:
-            await websocket.send(
-                json.dumps(resposta, ensure_ascii=False)
-            )
+        # dados do main
+        elif tipo == "obter_dados_dashboard":
+            if contexto["usuario_id"] is None:
+
+                resposta = {
+                    "status": "erro_autenticacao"
+                }
+            else:
+
+                resposta_main = await controlador(dados, contexto)
+
+                
+
+            if resposta_main is not None:
+                await websocket.send(
+                    json.dumps(resposta_main, ensure_ascii=False)
+                )
+            continue
+
+        await websocket.send(
+            json.dumps(resposta, ensure_ascii=False)
+        )
+        continue
 
 def pegar_dados():
     return nome, password

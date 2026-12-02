@@ -59,39 +59,25 @@ def obter_api_key():
 def gerar_connect_token(usuario_id):
 
     api_key = obter_api_key()
-    # depois do servidor da pluggy ter caido
-    for tentativa in range(3):
-        try:
-            resposta = requests.post(
-                f"{URL}/connect_token",
-                headers={
-                    "X-API-KEY": api_key
-                },
-                json={
-                    "options": {
-                        "clientUserId": str(usuario_id)
-                    }
-                },
-                timeout=(10, 45)
-            )
 
-            if resposta.status_code in (502, 503, 504):
-                if tentativa < 2:
-                    time.sleep(2 * tentativa)
-                    continue
+    resposta = requests.post(
+        f"{URL}/connect_token",
+        headers={
+            "X-API-KEY": api_key
+        },
+        json={
+            "options": {
+                "clientUserId": str(usuario_id)
+            }
+        },
+        timeout=15
+    )
 
-            resposta.raise_for_status()
+    resposta.raise_for_status()
 
-            dados = resposta.json()
+    dados = resposta.json()
 
-            return dados["accessToken"]
-        except (
-            requests.exceptions.Timeout,
-            requests.exceptions.ConnectionError
-        ):
-            if tentativa == 2:
-                raise
-            time.sleep(2 ** tentativa)
+    return dados["accessToken"]
 
 def obter_contas(item_id, api_key, tipo=None):
     parametro = {
