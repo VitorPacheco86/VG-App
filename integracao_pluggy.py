@@ -97,3 +97,117 @@ def obter_contas(item_id, api_key, tipo=None):
     resposta.raise_for_status()
     return resposta.json()
 
+
+def obter_historico_transacoes(item_id, api_key):
+
+    headers = {
+        "X-API-KEY": api_key
+    }
+
+    # Busca todas as contas da conexão
+    resposta_contas = requests.get(
+        f"{URL}/accounts",
+        headers=headers,
+        params={
+            "itemId": item_id,
+            "pageSize": 500
+        },
+        timeout=30
+    )
+
+    resposta_contas.raise_for_status()
+
+    contas = resposta_contas.json().get("results", [])
+
+    todas_transacoes = []
+
+    # Percorre cada conta bancária ou cartão
+    for conta in contas:
+
+        account_id = conta.get("id")
+
+        if not account_id:
+            continue
+
+        endpoint = f"{URL}/v2/transactions"
+
+        url = endpoint
+
+        parametros = {
+            "accountId": account_id
+        }
+
+        # Busca todas as páginas de transações
+        while url:
+
+            resposta = requests.get(
+                url,
+                headers=headers,
+                params=parametros,
+                timeout=30
+            )
+
+            resposta.raise_for_status()
+
+            pagina = resposta.json()
+
+            for transacao in pagina.get("results", []):
+
+                tipo_original = transacao.get("type")
+
+                if tipo_original == "DEBIT":
+                    tipo = "despesa"
+
+                elif tipo_original == "CREDIT":
+                    tipo = "entrada"
+
+                else:
+                    tipo = "outro"
+
+                valor = abs(
+                    float(transacao.get("amount") or 0)
+                )
+
+                todas_transacoes.append({
+
+                    "id": transacao.get("id"),
+
+                    "descricao": transacao.get("description"),
+
+                    "valor": valor,
+
+                    "data": transacao.get("date"),
+
+                    "tipo": tipo,
+
+                    "status": transacao.get("status"),
+
+                    "categoria": transacao.get("category"),
+
+                    "moeda": transacao.get("currencyCode"),
+
+                    "conta": conta.get("name"),
+
+                    "account_id": account_id
+
+                })
+
+            # Continua enquanto houver outra página
+            proxima = pagina.get("next")
+
+            if proxima:
+                url = endpoint + proxima
+                parametros = None
+
+            else:
+                url = None
+
+    # Ordena do movimento mais recente para o mais antigo
+    todas_transacoes.sort(
+        key=lambda transacao: transacao.get("data") or "",
+        reverse=True
+    )
+
+    print("Total de transações encontradas:", len(todas_transacoes))
+
+    return todas_transacoes

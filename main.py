@@ -52,9 +52,14 @@ def processamento_dados(usuario_id):
     contas = pluggy.obter_contas(plug_token, api_key, "BANK")
     lista_contas = contas.get("results", [])
 
+    transacoes = pluggy.obter_historico_transacoes(
+        plug_token, api_key
+    )
+
     return {
         "banco_conectado": True,
-        "contas": lista_contas
+        "contas": lista_contas,
+        "transacoes": transacoes
     }
 
 
@@ -90,6 +95,10 @@ async def processar_mensagem(dados, context):
                     "numero": conta.get("number"),
                     "moeda": conta.get("currencyCode")
                 })
+            saldo_total = sum(
+                float(conta.get("saldo") or 0)
+                for conta in contas_formatadas
+            )
 
             resposta = {
                 "status": "dashboard_dados",
@@ -97,13 +106,13 @@ async def processar_mensagem(dados, context):
 
                 "dados": {
                     "resumo": {
-                        "saldo_total": contas_formatadas["saldo"],
-                        "entrada_mes": 100.00,
-                        "saida_mes": 0,
+                        "saldo_total": saldo_total,
+                        "entradas_mes": 0,
+                        "saidas_mes": 0,
                         "total_investido": 0
                     },
                     "contas": contas_formatadas,
-                    "transacoes": [],
+                    "transacoes": resultado["transacoes"],
                     "despesas_categoria": [],
                     "fluxo_mensal": [],
                     "investimentos": [],

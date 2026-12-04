@@ -9,6 +9,10 @@ cur = con.cursor()
 def login(nome, senha):
     usuario_id = DB.verificacao_usuario(nome, senha)
 
+    # verificação de teste 
+    if usuario_id is None:
+        print("usuario não existe")
+
     token = secrets.token_urlsafe(32)
     token_hash = hashlib.sha256(
         token.encode()
@@ -19,7 +23,7 @@ def login(nome, senha):
         con.commit()
 
         return {
-            "status": "sucesso_login",
+            "status": "sucesso",
             "usuario": nome,
             "session_token": token,
             "usuario_id": usuario_id

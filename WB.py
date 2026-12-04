@@ -56,7 +56,7 @@ async def servidor(websocket, controlador):
         if tipo == "login":
             resposta = login.login(dados["nome"], dados["senha"])
 
-            if resposta.get("status") == "sucesso_login":
+            if resposta.get("status") == "sucesso":
                 contexto["usuario_id"] = resposta.get("usuario_id")
 
             await websocket.send(

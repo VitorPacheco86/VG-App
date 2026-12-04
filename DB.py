@@ -13,6 +13,16 @@ cur.execute("""CREATE TABLE IF NOT EXISTS Usuarios_logados (
             token_hash TEXT,
             plugID TEXT
             )""")
+
+# tabela bancaria (contas pendentes)
+cur.execute("""CREATE TABLE IF NOT EXISTS Conta_bancaria (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            usuario TEXT NOT NULL,
+            token_hash TEXT,
+            fatura TEXT,
+            conta_pagar TEXT,
+            )""")
+
 # cur.execute("DROP TABLE Usuarios_logados")
 def cadastrar_usuario(nome, password):
     global cadastrado, usuario_id_atual
